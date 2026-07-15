@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コア・イノベーション株式会社様｜進行イメージ - Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F5;
+    --panel:#FFFFFF;
+    --ink:#14171A;
+    --navy:#14213D;
+    --steel:#8C97A6;
+    --steel-light:#C7CDD3;
+    --red:#D6402C;
+    --red-dark:#B32F1E;
+    --line:#DADFE3;
+    --mono:'JetBrains Mono', monospace;
+    --disp:'Oswald', sans-serif;
+    --body:'Noto Sans JP', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- top tag strip ---------- */
+  .tagstrip{
+    background:var(--navy);
+    color:#fff;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    padding:9px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .tagstrip span{opacity:.75}
+  .tagstrip b{color:var(--red); font-weight:700; opacity:1;}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    padding:72px 0 56px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px; height:1px;
+    background:var(--red);
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--disp);
+    font-weight:600;
+    font-size:clamp(30px,4.4vw,46px);
+    line-height:1.28;
+    color:var(--navy);
+    letter-spacing:.01em;
+    max-width:15ch;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--red);
+  }
+  .hero-note{
+    margin-top:26px;
+    max-width:52ch;
+    color:#3b4149;
+    font-size:15px;
+  }
+  .hero-note strong{color:var(--ink); font-weight:700;}
+  .hero-meta{
+    margin-top:36px;
+    display:flex;
+    gap:0;
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .hero-meta div{
+    flex:1 1 150px;
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .hero-meta .label{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.1em;
+    color:var(--steel);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .hero-meta .value{
+    font-family:var(--mono);
+    font-size:15px;
+    font-weight:700;
+    color:var(--navy);
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:64px 0;}
+  section.alt{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:34px;
+    flex-wrap:wrap;
+  }
+  .sec-num{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--red);
+    letter-spacing:.06em;
+    border:1px solid var(--red);
+    padding:2px 8px;
+    border-radius:2px;
+  }
+  .sec-title{
+    font-family:var(--disp);
+    font-size:26px;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .sec-sub{
+    font-size:14px;
+    color:var(--steel);
+    margin-top:-20px;
+    margin-bottom:30px;
+  }
+
+  /* ---------- checklist spec grid ---------- */
+  .spec-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+  .spec-item{
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:18px 20px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .spec-item .check{
+    font-family:var(--mono);
+    color:var(--red);
+    font-size:14px;
+    line-height:1.8;
+  }
+  .spec-item .txt strong{
+    display:block;
+    font-size:14.5px;
+    color:var(--ink);
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  .spec-item .txt span{
+    font-size:12.5px;
+    color:var(--steel);
+  }
+
+  /* ---------- demo ---------- */
+  .demo-frame{
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .demo-topbar{
+    background:var(--navy);
+    color:#fff;
+    padding:12px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+  }
+  .demo-topbar .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:#5FD37A;
+    display:inline-block;
+    margin-right:6px;
+  }
+  .filters{
+    padding:20px 20px 6px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    border-bottom:1px solid var(--line);
+  }
+  .filter-group{margin-bottom:14px;}
+  .filter-group .flabel{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.08em;
+    color:var(--steel);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--body);
+    font-size:12.5px;
+    padding:6px 13px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:#fff;
+    cursor:pointer;
+    color:var(--ink);
+    transition:all .15s ease;
+    user-select:none;
+  }
+  .chip:hover{border-color:var(--steel);}
+  .chip.active{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+  }
+  select.chip-select{
+    font-family:var(--body);
+    font-size:12.5px;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .result-count{
+    padding:14px 20px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--steel);
+    border-bottom:1px solid var(--line);
+  }
+  .result-count b{color:var(--red); font-weight:700;}
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:0;
+  }
+  .car-card{
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:18px 20px;
+  }
+  .car-card .ctitle{
+    font-weight:700;
+    font-size:15px;
+    color:var(--navy);
+    margin-bottom:2px;
+  }
+  .car-card .ctag{
+    font-size:11.5px;
+    color:var(--steel);
+    margin-bottom:12px;
+  }
+  .car-card .crow{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    padding:4px 0;
+    border-top:1px dashed var(--line);
+  }
+  .car-card .crow:first-of-type{border-top:none;}
+  .car-card .crow span:first-child{color:var(--steel);}
+  .car-card .crow span:last-child{
+    font-family:var(--mono);
+    font-weight:700;
+    color:var(--ink);
+  }
+  .empty-state{
+    padding:40px 20px;
+    text-align:center;
+    color:var(--steel);
+    font-size:13px;
+    grid-column:1/-1;
+  }
+  .demo-footnote{
+    padding:16px 20px;
+    font-size:12.5px;
+    color:var(--steel);
+    background:#FAFAF9;
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- flow ---------- */
+  .flow{
+    display:flex;
+    align-items:stretch;
+    flex-wrap:wrap;
+    gap:0;
+  }
+  .flow-step{
+    flex:1 1 180px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:20px 18px;
+    position:relative;
+  }
+  .flow-step + .flow-step{border-left:none;}
+  .flow-step .fnum{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--red);
+    margin-bottom:10px;
+  }
+  .flow-step .ftitle{
+    font-weight:700;
+    font-size:14px;
+    color:var(--navy);
+    margin-bottom:8px;
+  }
+  .flow-step .fdesc{
+    font-size:12px;
+    color:#565c64;
+    line-height:1.7;
+  }
+  .flow-arrow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:28px;
+    color:var(--steel);
+    font-family:var(--mono);
+    flex:0 0 28px;
+  }
+  @media (max-width:760px){
+    .flow{flex-direction:column;}
+    .flow-step + .flow-step{border-left:1px solid var(--line); border-top:none;}
+    .flow-arrow{width:100%; height:20px; transform:rotate(90deg);}
+  }
+
+  /* ---------- estimate ---------- */
+  .estimate-note{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--red);
+    background:#FDF1EF;
+    border:1px solid #F1C6BE;
+    padding:10px 14px;
+    margin-bottom:28px;
+    display:inline-block;
+  }
+  .est-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  @media (max-width:700px){ .est-grid{grid-template-columns:1fr;} .spec-grid,.cards{grid-template-columns:1fr;} }
+  .est-card{
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .est-card .ehead{
+    padding:16px 20px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .est-card.b .ehead{background:#FAFAF9;}
+  .est-card.a .ehead{background:var(--navy);}
+  .est-card.a .ehead .etitle{color:#fff;}
+  .est-card.a .ehead .etag{color:var(--steel-light);}
+  .etitle{font-weight:700; font-size:15px; color:var(--navy);}
+  .etag{font-family:var(--mono); font-size:10.5px; color:var(--steel);}
+  .ebody{padding:18px 20px;}
+  .phase{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:10px 0;
+    border-top:1px dashed var(--line);
+    gap:12px;
+  }
+  .phase:first-child{border-top:none;}
+  .phase .pname{font-size:13px; color:var(--ink);}
+  .phase .pprice{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:14px;
+    color:var(--red);
+    white-space:nowrap;
+  }
+  .est-card .efoot{
+    font-size:11.5px;
+    color:var(--steel);
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+    margin-top:4px;
+  }
+
+  /* ---------- schedule ---------- */
+  .sched{
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:22px 24px;
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-wrap:wrap;
+  }
+  .sched .sbig{
+    font-family:var(--mono);
+    font-size:34px;
+    font-weight:700;
+    color:var(--navy);
+  }
+  .sched .sbig span{font-size:14px; color:var(--steel); font-weight:400;}
+  .sched .stext{font-size:13px; color:#3b4149; max-width:48ch;}
+
+  /* ---------- portfolio ---------- */
+  .plist{border-top:1px solid var(--line);}
+  .plist a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 4px;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    color:var(--ink);
+    font-size:14px;
+  }
+  .plist a:hover .arr{transform:translateX(4px);}
+  .plist .pname{font-weight:700; color:var(--navy);}
+  .plist .pdesc{font-size:12px; color:var(--steel); margin-top:3px;}
+  .plist .arr{
+    font-family:var(--mono);
+    color:var(--red);
+    transition:transform .15s ease;
+    flex-shrink:0;
+    margin-left:16px;
+  }
+
+  /* ---------- closing ---------- */
+  .closing{
+    padding:70px 0 90px;
+    text-align:left;
+  }
+  .closing p{
+    max-width:56ch;
+    font-size:15px;
+    color:#3b4149;
+    margin-bottom:14px;
+  }
+  .sign{
+    margin-top:30px;
+    font-family:var(--disp);
+    font-size:18px;
+    color:var(--navy);
+    letter-spacing:.02em;
+  }
+  .sign span{
+    display:block;
+    font-family:var(--body);
+    font-size:12.5px;
+    color:var(--steel);
+    margin-top:4px;
+  }
+
+  footer{
+    background:var(--navy);
+    color:var(--steel-light);
+    padding:26px 0;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.05em;
+  }
+</style>
+</head>
+<body>
+
+<div class="tagstrip">
+  <div class="wrap"><span>KAIROS PROPOSAL DRAFT — <b>コア・イノベーション株式会社</b> 様 — 自動車販売サイト構築＋在庫検索API連携 — 進行イメージ資料 v1</span></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">KAIROS / WEB DIRECTION</div>
+    <h1>在庫システムのAPIを、<br><em>探しやすい</em>検索体験に。</h1>
+    <p class="hero-note">
+      自動車販売サイトの構築と、在庫検索ページのAPI連携について、ご依頼内容を拝見して進行イメージをまとめました。<br>
+      正式な提案ではなく、<strong>ご検討の参考資料</strong>としてお目通しいただけますと幸いです。
+    </p>
+    <div class="hero-meta">
+      <div><div class="label">Client</div><div class="value">コア・イノベーション株式会社</div></div>
+      <div><div class="label">Category</div><div class="value">API連携・在庫検索開発</div></div>
+      <div><div class="label">Budget Range</div><div class="value">¥100,000 – ¥200,000</div></div>
+      <div><div class="label">Status</div><div class="value">検討中</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">ご依頼内容の理解</span></div>
+    <div class="spec-grid">
+      <div class="spec-item"><span class="check">✓</span><div class="txt"><strong>サイト構築</strong><span>自動車販売サイト本体（新規制作 or API連携部分のみの2パターン想定）</span></div></div>
+      <div class="spec-item"><span class="check">✓</span><div class="txt"><strong>在庫検索ページ</strong><span>貴社在庫システムAPIと連携し、リアルタイムの在庫データを表示</span></div></div>
+      <div class="spec-item"><span class="check">✓</span><div class="txt"><strong>在庫詳細ページ</strong><span>車両ごとの詳細情報を表示する個別ページ</span></div></div>
+      <div class="spec-item"><span class="check">✓</span><div class="txt"><strong>条件検索機能</strong><span>車種・メーカー・価格帯・年式・走行距離・ボディタイプ・ミッション等</span></div></div>
+      <div class="spec-item"><span class="check">✓</span><div class="txt"><strong>問い合わせ導線</strong><span>各車両ページからスムーズに問い合わせへ接続</span></div></div>
+      <div class="spec-item"><span class="check">✓</span><div class="txt"><strong>来店予約・見積相談導線</strong><span>成約につながる行動を各所に設計</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">在庫検索デモ</span></div>
+    <p class="sec-sub">ご提示いただいた検索条件をもとに、実際に動くサンプルを用意しました。フィルターを操作してご確認ください。</p>
+
+    <div class="demo-frame">
+      <div class="demo-topbar"><span><span class="dot"></span>INVENTORY SEARCH — SAMPLE DATA</span><span>DEMO ENV</span></div>
+      <div class="filters">
+        <div class="filter-group">
+          <div class="flabel">メーカー</div>
+          <select class="chip-select" id="f-maker">
+            <option value="all">すべて</option>
+            <option value="トヨタ">トヨタ</option>
+            <option value="ホンダ">ホンダ</option>
+            <option value="日産">日産</option>
+            <option value="マツダ">マツダ</option>
+            <option value="スバル">スバル</option>
+            <option value="輸入車">輸入車</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="flabel">予算帯</div>
+          <div class="chips" id="f-budget">
+            <div class="chip active" data-val="all">すべて</div>
+            <div class="chip" data-val="~100">〜100万</div>
+            <div class="chip" data-val="100-200">100〜200万</div>
+            <div class="chip" data-val="200+">200万〜</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="flabel">ボディタイプ</div>
+          <div class="chips" id="f-body">
+            <div class="chip active" data-val="all">すべて</div>
+            <div class="chip" data-val="軽自動車">軽自動車</div>
+            <div class="chip" data-val="コンパクト">コンパクト</div>
+            <div class="chip" data-val="ミニバン">ミニバン</div>
+            <div class="chip" data-val="SUV">SUV</div>
+            <div class="chip" data-val="セダン">セダン</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="flabel">用途</div>
+          <div class="chips" id="f-use">
+            <div class="chip active" data-val="all">すべて</div>
+            <div class="chip" data-val="通勤・通学">通勤・通学</div>
+            <div class="chip" data-val="家族">家族向け</div>
+            <div class="chip" data-val="アクティブ">アクティブ</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-count"><b id="rescount">8</b> 件ヒット（サンプルデータ）</div>
+      <div class="cards" id="cardWrap"></div>
+      <div class="demo-footnote">※ 本番環境では、この一覧が貴社在庫システムAPIから取得したリアルタイムデータに置き換わります。データ更新頻度・認証方式は貴社API仕様に合わせて実装します。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">API連携の進め方</span></div>
+    <p class="sec-sub">仕様書を拝見してから正式なフローを確定しますが、想定している基本構成は以下の通りです。</p>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="fnum">01</div>
+        <div class="ftitle">仕様確認</div>
+        <div class="fdesc">API仕様書（データ形式・認証方式・更新頻度）を共有いただき、実装方針を確定</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="fnum">02</div>
+        <div class="ftitle">データ取得・整形</div>
+        <div class="fdesc">在庫APIから取得したデータを検索・表示用に整形する処理を構築</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="fnum">03</div>
+        <div class="ftitle">検索・表示ロジック</div>
+        <div class="fdesc">条件検索・一覧・詳細ページのロジックを実装</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="fnum">04</div>
+        <div class="ftitle">UI実装・調整</div>
+        <div class="fdesc">スマートフォン含めた見やすさの調整、問い合わせ・予約導線の設置</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">お見積もりについて</span></div>
+    <div class="estimate-note">※ API仕様確認前のラフな目安です。正式金額は仕様確認後に確定いたします。</div>
+    <div class="est-grid">
+      <div class="est-card a">
+        <div class="ehead"><span class="etitle">パターンA</span><span class="etag">サイト構築＋在庫検索＋API連携</span></div>
+        <div class="ebody">
+          <div class="phase"><span class="pname">Phase1｜サイト構築・API連携基本実装</span><span class="pprice">120,000円〜</span></div>
+          <div class="phase"><span class="pname">Phase2｜検索条件の詳細調整・UI微調整・問い合わせ導線</span><span class="pprice">別途お見積り</span></div>
+          <div class="efoot">まずPhase1で基本機能を実装・ご確認いただいてからPhase2へ進める形を想定しています。</div>
+        </div>
+      </div>
+      <div class="est-card b">
+        <div class="ehead"><span class="etitle">パターンB</span><span class="etag">API連携部分のみ</span></div>
+        <div class="ebody">
+          <div class="phase"><span class="pname">在庫検索・詳細ページのAPI連携実装</span><span class="pprice">80,000円〜</span></div>
+          <div class="efoot">サイト本体を貴社で制作される場合を想定した金額です。API仕様共有後に確定します。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">想定スケジュール</span></div>
+    <div class="sched">
+      <div class="sbig">3〜4<span>週間</span></div>
+      <div class="stext">Phase1（在庫検索・詳細ページ・条件検索の基本機能一式）の目安です。API仕様の複雑度により前後する可能性がございます。着手時期・優先順位はご相談の上で調整いたします。</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">関連実績</span></div>
+    <div class="plist">
+      <a href="https://principal-booking-886q.vercel.app" target="_blank" rel="noopener">
+        <div><div class="pname">予約管理システム</div><div class="pdesc">Next.js + Prisma + Supabase + Vercel／外部データ連携・DB設計を含む構築実績</div></div>
+        <span class="arr">View →</span>
+      </a>
+      <a href="https://www.ai-skill-exchange.com" target="_blank" rel="noopener">
+        <div><div class="pname">AIスキルマッチングサービス</div><div class="pdesc">検索・条件絞り込み機能を持つマッチング型プラットフォーム</div></div>
+        <span class="arr">View →</span>
+      </a>
+      <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener">
+        <div><div class="pname">Kairos ポートフォリオ一覧</div><div class="pdesc">その他制作実績のまとめ</div></div>
+        <span class="arr">View →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <p>ご依頼いただいている2パターン（サイト一式／API連携のみ）どちらにも対応可能です。API仕様書を拝見できましたら、より正確な金額・納期をご提示いたします。</p>
+    <p>ご不明点やご要望がございましたら、都度確認しながら丁寧に進めさせていただきます。判断材料のひとつとしていただけましたら幸いです。</p>
+    <div class="sign">Kairos ／ 渋谷<span>Web制作・開発チーム Kairos — Webディレクター</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">KAIROS — LP / WEB DIRECTION &amp; DEVELOPMENT TEAM</div>
+</footer>
+
+<script>
+const cars = [
+  {maker:'トヨタ', body:'SUV', use:'アクティブ', name:'ハリアー Z', tag:'2022年式・ハイブリッド', price:2980000, year:2022, km:18000, mission:'AT', budget:'200+'},
+  {maker:'ホンダ', body:'コンパクト', use:'通勤・通学', name:'フィット RS', tag:'2021年式・ガソリン', price:1580000, year:2021, km:32000, mission:'CVT', budget:'100-200'},
+  {maker:'日産', body:'ミニバン', use:'家族', name:'セレナ ハイウェイスター', tag:'2020年式・ハイブリッド', price:2280000, year:2020, km:41000, mission:'CVT', budget:'200+'},
+  {maker:'マツダ', body:'セダン', use:'通勤・通学', name:'マツダ3 セダン', tag:'2023年式・ガソリン', price:2350000, year:2023, km:8000, mission:'AT', budget:'200+'},
+  {maker:'スバル', body:'SUV', use:'アクティブ', name:'フォレスター X-BREAK', tag:'2021年式・4WD', price:2650000, year:2021, km:25000, mission:'CVT', budget:'200+'},
+  {maker:'トヨタ', body:'軽自動車', use:'通勤・通学', name:'ルーミー G', tag:'2022年式・ガソリン', price:980000, year:2022, km:15000, mission:'CVT', budget:'~100'},
+  {maker:'輸入車', body:'セダン', use:'アクティブ', name:'BMW 320i', tag:'2019年式・ガソリン', price:3180000, year:2019, km:38000, mission:'AT', budget:'200+'},
+  {maker:'ホンダ', body:'ミニバン', use:'家族', name:'フリード HYBRID', tag:'2022年式・ハイブリッド', price:1980000, year:2022, km:12000, mission:'CVT', budget:'100-200'}
+];
+
+const state = {maker:'all', budget:'all', body:'all', use:'all'};
+
+function fmt(n){ return n.toLocaleString('ja-JP'); }
+
+function render(){
+  const wrap = document.getElementById('cardWrap');
+  const filtered = cars.filter(c=>{
+    if(state.maker!=='all' && c.maker!==state.maker) return false;
+    if(state.budget!=='all' && c.budget!==state.budget) return false;
+    if(state.body!=='all' && c.body!==state.body) return false;
+    if(state.use!=='all' && c.use!==state.use) return false;
+    return true;
+  });
+  document.getElementById('rescount').textContent = filtered.length;
+  if(filtered.length===0){
+    wrap.innerHTML = '<div class="empty-state">条件に合う車両が見つかりませんでした（サンプルデータのため件数が限られています）</div>';
+    return;
+  }
+  wrap.innerHTML = filtered.map(c=>`
+    <div class="car-card">
+      <div class="ctitle">${c.maker} ${c.name}</div>
+      <div class="ctag">${c.tag}</div>
+      <div class="crow"><span>価格</span><span>¥${fmt(c.price)}</span></div>
+      <div class="crow"><span>年式</span><span>${c.year}年</span></div>
+      <div class="crow"><span>走行距離</span><span>${fmt(c.km)}km</span></div>
+      <div class="crow"><span>ミッション</span><span>${c.mission}</span></div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('f-maker').addEventListener('change', e=>{ state.maker = e.target.value; render(); });
+
+function bindChips(id, key){
+  const group = document.getElementById(id);
+  group.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      group.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      state[key] = chip.dataset.val;
+      render();
+    });
+  });
+}
+bindChips('f-budget','budget');
+bindChips('f-body','body');
+bindChips('f-use','use');
+
+render();
+</script>
+
+</body>
+</html>
